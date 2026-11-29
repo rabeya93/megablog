@@ -46,17 +46,16 @@ function Home() {
   const dispatch = useDispatch();
   const posts = useSelector((state) => state.post.posts);
   const authStatus = useSelector((state) => state.auth.status);
-  const [loading, setLoading] = useState(true);
+  const [loaded, setLoaded] = useState(false);
 
+  const loading = authStatus && !loaded;
   useEffect(() => {
     // guest hole: post ana hobe na, store khali kore dao
     if (!authStatus) {
       dispatch(setPosts([]));
-      setLoading(false);
       return;
     }
 
-    setLoading(true);
     appwriteService
       .getPosts()
       .then((res) => dispatch(setPosts(res ? res.documents : [])))
@@ -64,7 +63,7 @@ function Home() {
         console.log("Failed to load posts", error);
         dispatch(setPosts([]));
       })
-      .finally(() => setLoading(false));
+      .finally(() => setLoaded(false));
   }, [authStatus, dispatch]);
 
   if (loading) {
