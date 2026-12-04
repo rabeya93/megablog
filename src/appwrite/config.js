@@ -1,4 +1,4 @@
-import conf from "../configs/confuguration";
+import conf from "../configs/configuration";
 import { Client, ID, Databases, Storage, Query } from "appwrite";
 
 export class Service {
@@ -42,11 +42,16 @@ export class Service {
   }
 
   async getPost(slug) {
-    return await this.databases.getDocument(
-      conf.appwriteDatabaseId,
-      conf.appwriteCollectionId,
-      slug,
-    );
+    try {
+      return await this.databases.getDocument(
+        conf.appwriteDatabaseId,
+        conf.appwriteCollectionId,
+        slug,
+      );
+    } catch (error) {
+      console.log("Appwrite service :: getPost :: error", error);
+      throw error;
+    }
   }
 
   async getPosts(queries = [Query.equal("status", "active")]) {

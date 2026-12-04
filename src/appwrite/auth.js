@@ -1,4 +1,4 @@
-import conf from "../configs/confuguration";
+import conf from "../configs/configuration";
 
 import { Client, Account, ID } from "appwrite";
 
