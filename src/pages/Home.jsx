@@ -63,7 +63,7 @@ function Home() {
         console.log("Failed to load posts", error);
         dispatch(setPosts([]));
       })
-      .finally(() => setLoaded(false));
+      .finally(() => setLoaded(true));
   }, [authStatus, dispatch]);
 
   if (loading) {
